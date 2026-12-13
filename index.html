@@ -1,0 +1,251 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>绯夜轮盘 | Crimson Pact</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080609;color:#ffefd5;display:grid;place-items:center;height:100dvh;font-family:SimSun,serif}main{position:relative;width:min(100vw,177.7778dvh);aspect-ratio:16/9;overflow:hidden;container-type:inline-size;background:url(salon.png) center/cover;user-select:none}
+section,aside,#dust{position:absolute;inset:0}section{font-size:1.35cqw;text-align:center;background:linear-gradient(0deg,#02060ade,transparent 35%,transparent 82%,#09030a99)}[hidden]{display:none!important}
+button{font:bold 1.4cqw SimSun,serif;color:#ffe2ab;background:linear-gradient(#231a21,#0d090f);border:1px solid #c69460;cursor:pointer;padding:.84cqw 1.8cqw;letter-spacing:.16em;box-shadow:inset 0 0 0 .2cqw #10090d,inset 0 0 0 .26cqw #946645,0 .3cqw 1cqw #0008;transition:transform .16s,filter .16s}
+button:not(:disabled):hover,button:focus-visible{filter:brightness(1.4);transform:translateY(-.18cqw);outline:1px solid #fff0bc}button:disabled{cursor:default;filter:grayscale(.75);opacity:.6}
+.red{background:linear-gradient(105deg,#610315,#c51c35,#76071b);color:#fff3da}
+#home{background:linear-gradient(90deg,#08050afc,#13060ae8 18%,transparent 47%),linear-gradient(0deg,#05030ae0,transparent 40%)}
+#menu{position:absolute;left:4%;width:31%;top:16%}
+small{display:block;font:bold 1cqw Georgia;color:#eabb7c;letter-spacing:.36em}
+h1{font:900 6.7cqw KaiTi,STKaiti,SimSun,serif;letter-spacing:-.08em;transform:skew(-8deg);margin:1cqw 0 .3cqw;text-shadow:.18cqw .23cqw #4d0513,0 0 2cqw #db182e55}
+em{color:#f03847;font-style:normal}#menu button{display:block;width:72%;margin:1.25cqw auto;font-size:1.62cqw;padding:1.08cqw}
+.line{height:1px;background:linear-gradient(90deg,transparent,#efbf78,transparent);margin:2cqw auto 3.7cqw}.line:after{content:'◆';position:relative;top:-.8cqw;color:#eab56d}
+#tools{position:absolute;right:2%;top:3%;display:flex;gap:.6cqw}#tools button{font:1.2cqw sans-serif;padding:0;width:3cqw;height:3cqw;letter-spacing:0;border-radius:50%}
+#dust{pointer-events:none}i{position:absolute;bottom:-4%;width:.28cqw;height:.28cqw;background:#ffcf76;box-shadow:0 0 .6cqw .1cqw #ff471b;animation:rise 8s infinite linear}
+@keyframes rise{to{transform:translate(6cqw,-48cqw) rotate(450deg);opacity:0}}
+#round{position:absolute;top:4%;left:3%;text-shadow:0 2px 3px black}
+.status{position:absolute;top:40%;width:21%;padding:1cqw;background:linear-gradient(90deg,#09050bfa,#130610cc,transparent);text-shadow:0 2px 3px black}
+#enemy{right:0;background:linear-gradient(-90deg,#09050bfa,#130610cc,transparent)}
+strong{color:#ff3856;font:2.4cqw Arial;letter-spacing:.22em;display:block;text-shadow:0 0 .7cqw #e0102e}
+#msg{position:absolute;top:52%;width:56%;left:22%;background:linear-gradient(90deg,transparent,#100912f5 20% 80%,transparent);padding:.8cqw 0;color:#ffde9c;font-weight:bold}
+#wheel{position:absolute;left:42.5%;top:62%;width:15%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#bb132b 0 29deg,#d6a368 29deg 30deg,#15131e 30deg 59deg,#d6a368 59deg 60deg);border:.65cqw ridge #cb9253;box-shadow:0 .55cqw #54321d,0 1cqw 2cqw black,inset 0 0 1cqw #000;display:grid;place-items:center;transition:transform 1.4s cubic-bezier(.14,.66,.24,1)}
+#wheel:after{content:'✦';display:grid;place-items:center;font-size:6cqw;color:#ffe3a4;width:69%;height:69%;border-radius:50%;border:.35cqw double #d7a366;background:radial-gradient(#c31933,#280511 62%,#090607)}
+#pin{position:absolute;top:60%;left:47%;width:6%;font-size:2.5cqw;color:#ffdb95;text-shadow:0 2px 4px black}
+#counts{position:absolute;bottom:2%;width:100%;font-weight:bold}
+#actions{position:absolute;top:73%;left:24%;width:52%;display:flex;justify-content:space-between}#actions button{width:15cqw}
+aside{background:#07040ac9;display:grid;place-items:center;backdrop-filter:blur(5px);font-size:1.32cqw}article{width:55%;border:.35cqw double #cd9b62;background:linear-gradient(140deg,#300c16,#0c0a11 55%);padding:2cqw 3cqw;text-align:center;line-height:1.8}h2{margin:0;color:#ffdc98;letter-spacing:.2em}p{text-align:left}article button{margin:.5cqw}
+.hit{animation:hit .38s}@keyframes hit{20%{transform:translateX(-.6%);box-shadow:inset 0 0 10cqw crimson}50%{transform:translateX(.6%);box-shadow:inset 0 0 6cqw red}}
+.icon{display:inline-block;width:3.4cqw;aspect-ratio:1;background-image:url(icons.png);background-size:400% 400%;vertical-align:middle;mix-blend-mode:screen}
+.bag{position:absolute;display:flex;gap:.45cqw;top:68%}#mine{left:1%}#theirs{right:1%}
+.card{padding:0;width:7.1cqw;height:11.2cqw;letter-spacing:0;font-size:1.16cqw;border-radius:.45cqw;background:linear-gradient(#5c1429,#120911 27% 70%,#521227);animation:deal .45s ease-out backwards}
+#theirs .card{background:linear-gradient(#213456,#090919 27% 70%,#253257)}
+.card .icon{width:5.8cqw;display:block;margin:0 auto .4cqw}
+.card:before{content:'✧ ─ ◆ ─ ✧';font: .83cqw Georgia;display:block;margin-bottom:.18cqw}
+.card.spent{opacity:.38;filter:grayscale(1)}
+@keyframes deal{from{transform:translateY(8cqw) rotateY(90deg);opacity:0}}
+#actions{left:32%;width:36%;top:75%}#actions button{width:9.8cqw;padding:1cqw 0;letter-spacing:.05em}
+#counts{bottom:1%;display:flex;align-items:center;justify-content:center;gap:.3cqw}
+#counts .icon{border-radius:50%;background-color:#100813;mix-blend-mode:normal}
+#hint{position:absolute;top:44%;left:22%;width:56%;font-weight:bold;text-shadow:0 1px 4px black;pointer-events:none}
+#hint span{background:#100813ed;padding:.55cqw 1.2cqw;color:#fff0b5}
+#result{position:absolute;left:46%;width:8%;top:68%;pointer-events:none}
+#result .icon{width:8cqw;border-radius:50%;mix-blend-mode:normal;animation:deal .3s}
+article{width:66%;padding:1.4cqw 2cqw;max-height:53cqw;overflow:auto}
+article>.icon{width:9cqw}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:.4cqw;text-align:left;margin:1cqw 0}
+.book div{display:flex;align-items:center;gap:.6cqw;background:#ffffff09;font:1.08cqw/1.4 sans-serif;padding:.3cqw}
+.book .icon{flex:none}.book b{color:#ffcf80}
+#msg{width:65%;left:17.5%}
+#round{background:#0c060cb0;padding:.5cqw}
+</style>
+
+<main id="game"><div id="dust"></div>
+<section id="home"><div id="menu"><svg width="35%" viewBox="0 0 140 90" fill="none" stroke="#edbc77" stroke-width="2"><circle cx="70" cy="46" r="37"/><circle cx="70" cy="46" r="32" stroke-dasharray="2 4"/><path d="M70 6L77 37 120 15 89 62 70 84 51 62 20 15 63 37Z" fill="#570c1c"/><path d="M70 26L82 49 70 72 58 49Z" fill="#f6ca83"/></svg><h1><em>绯夜</em>轮盘</h1><small>CRIMSON PACT</small><div class="line"></div><button class="red" onclick="start()">◆　开始对局　◆</button><button onclick="rules()">规则与道具</button></div><small style="position:absolute;bottom:4%;left:3%">DEMO　/　02</small></section>
+<section id="play" hidden><div id="round"></div><div class="status" id="you"></div><div class="status" id="enemy"></div><div id="msg" aria-live="polite"></div><div id="wheel"></div><div id="result"></div><div id="pin">▼</div><div id="counts"></div><div id="actions"><button onclick="draw(0)">指向自己</button><button class="red" onclick="draw(1)">指向荷官</button></div><div class="bag" id="mine"></div><div class="bag" id="theirs"></div><div id="hint"></div></section>
+<div id="tools"><button title="声音" id="sound" onclick="mute()">♫</button><button title="全屏" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">↗</button><button title="暂停与规则" onclick="rules()">?</button></div>
+<aside id="modal" hidden><article id="box"></article></aside></main>
+<script>
+const $=id=>document.getElementById(id)
+for(let i=0;i<34;i++)$('dust').innerHTML+='<i style="left:'+Math.random()*95+'%;animation-delay:-'+Math.random()*8+'s"></i>'
+let ac,silent=false
+function tone(f,d=.23,end=f){
+ if(silent)return
+ ac??=new AudioContext()
+ let o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime
+ o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(end,t+d)
+ g.gain.value=.12;g.gain.exponentialRampToValueAtTime(.001,t+d)
+ o.connect(g).connect(ac.destination);o.start();o.stop(t+d)
+}
+function mute(){silent=!silent;$('sound').textContent=silent?'×':'♫';tone(660)}
+
+const items=[
+ ['透视镜','查看下一枚印记的颜色。'],
+ ['精酿啤酒','恢复 1 点生命，满血不可用。'],
+ ['消印羽','公开并移除下一枚印记，不换手。'],
+ ['爆裂晶','下次揭印若为红色，伤害 +1。'],
+ ['手铐','跳过对手一次行动，之后对方行动一次才可再次束缚。'],
+ ['幸运骰子','猜大小，猜对恢复 2 点生命，猜错失去 1 点。满血不可用。'],
+ ['反转戒指','将下一枚红印变蓝或蓝印变红。'],
+ ['借物手套','选择对方一张可主动使用的牌，立即借用。不能借手套。'],
+ ['洞悉棱镜','随机查看一枚剩余印记的位置和颜色。至少剩 3 枚。'],
+ ['饮血双印','支付 1 点生命，向同一目标连揭两枚。至少 2 点生命和 2 枚印。'],
+ ['生命起搏液','被动触发。生命归零时自动复活至 1 点。'],
+ ['共生锁','本次行动内，任一方损失生命，另一方损失相同点数。'],
+ ['守护盾','本次及下一次行动内，抵消一次生命损失。']
+]
+const icon=i=>'<span class="icon" style="background-position:'+i%4*100/3+'% '+Math.floor(i/4)*100/3+'%"></span>'
+const color=n=>n?'红印':'蓝印'
+const rand=n=>Math.floor(Math.random()*n)
+const hand=()=>{let pool=items.map((_,i)=>i);return Array.from({length:4},()=>pool.splice(rand(pool.length),1)[0])}
+let hp,deck,bags,turn,round,ready,timer,spin=0,steps,shield,cuff,resist,boost,pair,link,notes
+function wait(ms,fn){clearTimeout(timer);timer=setTimeout(function tick(){if(!$('modal').hidden)timer=setTimeout(tick,100);else fn()},ms)}
+function start(){
+ clearTimeout(timer);$('home').hidden=$('modal').hidden=true;$('play').hidden=false
+ hp=[3,3];round=steps=0;boost=pair=link=ready=false;turn=rand(2)
+ shield=[0,0];cuff=resist=-1;deal()
+ spin+=1440;$('wheel').style.transform='rotate('+(spin+(turn?15:-15))+'deg)'
+ show('轮盘决定先手 · 红为你，黑为荷官');tone(210,1.4,60)
+ wait(1550,()=>{show(turn?'荷官先手':'你获得先手');tone(660);wait(900,act)})
+}
+function deal(){
+ round++;bags=[hand(),hand()];notes=[[],[]]
+ deck=[1,1,rand(2),rand(2),rand(2),rand(2)]
+ for(let i=5;i;i--){let j=rand(i+1);[deck[i],deck[j]]=[deck[j],deck[i]]}
+ $('result').innerHTML=''
+ for(let a of [0,1])$(a?'theirs':'mine').innerHTML=bags[a].map((id,k)=>'<button class="card" style="animation-delay:'+k*.08+'s" title="'+items[id][1]+'" onclick="inspect('+a+','+k+')">'+icon(id)+items[id][0]+'</button>').join('')
+}
+function red(){return deck.reduce((a,b)=>a+b,0)}
+function show(s){
+ $('msg').textContent=s;$('round').textContent='◆ 第 '+round+' 轮'
+ $('counts').innerHTML='红印 × '+red()+'　'+Array.from({length:deck.length},(_,i)=>icon(i<red()?13:14)).join('')+'　蓝印 × '+(deck.length-red())
+ for(let a of [0,1]){
+ let state=[cuff===a?'束缚':'',resist===a?'抗性':'',shield[a]?'盾×'+shield[a]:'',a===turn&&boost?'爆裂':'',a===turn&&pair?'双印':'',link?'共生':''].filter(Boolean)
+ $(a?'enemy':'you').innerHTML=(a?'荷官 · 莉薇娅':'挑战者 · 你')+'<strong>'+'♥'.repeat(hp[a])+'♡'.repeat(3-hp[a])+'</strong>'+state.join(' ')
+ Array.from($(a?'theirs':'mine').children).forEach((b,i)=>{b.disabled=bags[a][i]<0;b.classList.toggle('spent',b.disabled)})
+ }
+ for(let b of $('actions').children)b.disabled=!ready
+ let clues=notes[0].map((v,i)=>v==null?'':'第'+(i+1)+'枚 '+color(v)).filter(Boolean)
+ $('hint').innerHTML=clues.length?'<span>从现在起　'+clues.join('　')+'</span>':''
+}
+function act(){
+ if(!deck.length){deal();show('新一轮 · 双方重新抽取四张牌');tone(350);wait(1250,act);return}
+ ready=!turn
+ show(turn?'荷官正在思考…':'你的回合 · 点击卡牌或选择目标')
+ if(turn)wait(1150,ai)
+}
+function reason(id){
+ if(id<0)return '已使用'
+ if((id===1||id===5)&&hp[turn]===3)return '生命已满'
+ if(id===10)return '生命归零时自动触发'
+ if(id===4&&(cuff>=0||resist===1-turn))return '对方已被束缚或具有抗性'
+ if(id===8&&deck.length<3)return '至少需要 3 枚印记'
+ if(id===9&&(hp[turn]<2||deck.length<2))return '至少需要 2 点生命和 2 枚印记'
+ if(id===2&&pair&&deck.length<=2)return '已为双印保留两枚印记'
+ if(id===7&&!bags[1-turn].some(x=>x!==7&&!reason(x)))return '没有可以借用的卡牌'
+ if(id===9&&pair||id===3&&boost||id===11&&link||id===12&&shield[turn])return '效果已生效'
+ return ''
+}
+function panel(html){$('box').innerHTML=html;$('modal').hidden=false}
+function closeBox(){$('modal').hidden=true}
+const back='<button onclick="closeBox()">返回</button>'
+function inspect(a,k,j=-1){
+ let id=j<0?bags[a][k]:bags[1][j]
+ if(id<0)return
+ let why=a?'荷官的手牌':!ready?'请等待你的回合':reason(id)
+ let buttons=''
+ if(!why){
+ if(id===7)buttons=bags[1].map((x,n)=>x<0||x===7||reason(x)?'':'<button onclick="inspect(0,'+k+','+n+')">'+icon(x)+items[x][0]+'</button>').join('')
+ else buttons=(id===5?['小 · 1–3','大 · 4–6']:[j<0?'使用卡牌':'立即借用']).map((t,g)=>'<button class="red" onclick="use('+k+','+j+','+g+')">'+t+'</button>').join('')
+ }
+ panel(icon(id)+'<h2>'+items[id][0]+'</h2>'+items[id][1]+'<br>'+why+'<br>'+buttons+back)
+}
+function loss(a,n){
+ let log=[]
+ for(let b of link?[a,1-a]:[a]){
+ let who=b?'荷官':'你'
+ if(shield[b]){shield[b]=0;log.push(who+'抵消伤害');if(b===a)break;continue}
+ n=Math.min(hp[b],n);hp[b]-=n;log.push(who+' −'+n)
+ let slot=bags[b].indexOf(10)
+ if(!hp[b]&&slot>=0){bags[b][slot]=-1;hp[b]=1;log.push(who+'复活')}
+ }
+ return log.join(' · ')
+}
+function removeSeal(){notes.forEach(row=>row.shift());return deck.shift()}
+function use(k,j=-1,guess=0){
+ let a=turn,id=bags[a][k]
+ if((!a&&!ready)||reason(id))return
+ if(id===7){
+ id=bags[1-a][j]
+ if(id==null||id===7||reason(id))return
+ bags[1-a][j]=-1
+ }
+ closeBox();bags[a][k]=-1;tone(440,.4,880)
+ let msg=(a?'荷官':'你')+(j>=0?'借用':'使用')+items[id][0],r
+ switch(id){
+ case 0:notes[a][0]=deck[0];break
+ case 1:hp[a]++;msg+=' · 生命 +1';break
+ case 2:msg+=' · 移除'+color(removeSeal());break
+ case 3:boost=true;break
+ case 4:cuff=1-a;break
+ case 5:r=rand(6)+1;msg+=' · '+r+' 点'
+ if(+(r>3)===guess){hp[a]=Math.min(3,hp[a]+2);msg+=' · 猜对，恢复生命'}else msg+=' · 猜错，'+loss(a,1)
+ break
+ case 6:deck[0]^=1;notes.forEach(row=>row[0]=deck[0]);msg+=' · 变为'+color(deck[0]);break
+ case 8:r=rand(deck.length);notes[a][r]=deck[r];break
+ case 9:pair=true;msg+=' · '+loss(a,1);break
+ case 11:link=true;break
+ case 12:shield[a]=2;break
+ }
+ ready=!turn&&deck.length>0&&!hp.includes(0)
+ show(msg)
+ if(!ready)wait(1450,()=>hp.includes(0)?finish():!deck.length?act():ai())
+}
+function ai(){
+ let p=notes[1][0]??red()/deck.length
+ let priority=[1,12,4]
+ if(p>0&&p<1)priority.push(0,8)
+ if(p===0)priority.push(6)
+ if(p>=.5)priority.push(3,9)
+ if(p>0&&p<.5)priority.push(2)
+ if(hp[1]===1)priority.push(5)
+ if(hp[1]>hp[0])priority.push(11)
+ for(let id of priority){
+ if(reason(id))continue
+ let k=bags[1].indexOf(id)
+ if(k>=0)return use(k,-1,rand(2))
+ let glove=bags[1].indexOf(7),j=bags[0].indexOf(id)
+ if(glove>=0&&j>=0)return use(glove,j,rand(2))
+ }
+ draw(p>=.5?0:1)
+}
+function draw(target){
+ if(!turn&&!ready)return
+ ready=false
+ function reveal(second,priorHit){
+ steps++;$('result').innerHTML=''
+ show((second?'双印 · 第二枚':(turn?'荷官':'你')+'指向'+(turn===target?'自己':target?'荷官':'你'))+'…')
+ spin+=1080;$('wheel').style.transform='rotate('+(spin+(deck[0]?-15:15))+'deg)'
+ tone(320,1.3,55)
+ wait(1450,()=>{
+ let hit=removeSeal(),msg=hit?'红印 · '+loss(target,boost?2:1):'蓝印 · 安然无恙'
+ $('result').innerHTML=icon(hit?13:14)
+ if(hit){tone(165,.65,30);$('play').classList.add('hit')}else tone(720,.45,350)
+ boost=false
+ let more=pair&&!second&&!hp.includes(0)
+ if(!more){
+ pair=link=false;shield=shield.map(n=>Math.max(0,n-1))
+ if(resist===turn)resist=-1
+ if(!hp.includes(0)){
+ if(!priorHit&&!hit&&target===turn)msg+=' · 继续行动'
+ else if(cuff===1-turn){resist=cuff;cuff=-1;msg+=' · 手铐生效'}
+ else{turn=1-turn;msg+=' · 交换回合'}
+ }
+ }
+ show(msg)
+ wait(1500,()=>{$('play').classList.remove('hit');$('result').innerHTML='';if(hp.includes(0))finish();else if(more)reveal(true,hit);else act()})
+ })
+ }
+ reveal(false,false)
+}
+function finish(){
+ let win=!hp[1]
+ tone(win?390:220,1,win?880:65)
+ panel('<small>CRIMSON PACT</small><h2>'+(!hp[0]&&win?'共生契约 · 平局':win?'契约解除 · 你赢了':'契约成立 · 荷官获胜')+'</h2>第 '+round+' 轮　共揭开 '+steps+' 枚印记<br><button onclick="location.reload()">返回大厅</button><button class="red" onclick="start()">再来一局</button>')
+}
+function rules(){
+ panel('<h2>◆　契约图鉴　◆</h2>双方各 3 点生命。每轮各抽 4 张不同的牌，印记用尽后换牌，生命延续。<br>6 枚中保底 2 红，其余各有一半概率为红。底部仅显示数量，揭印顺序随机。<br>红印扣 1 点生命，蓝印无伤。指向自己且全为蓝印可继续行动。<br>点击左侧手牌查看并使用，右侧为荷官手牌。可连续出牌，出牌后再选目标。<div class="book">'+items.map(([n,d],i)=>'<div>'+icon(i)+'<span><b>'+n+'</b>　'+d+'</span></div>').join('')+'</div>'+($('home').hidden?'<button onclick="location.reload()">放弃本局</button>':'')+back)
+}
+</script></html>
+
+
